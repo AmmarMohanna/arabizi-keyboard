@@ -55,7 +55,7 @@
     <h1>Type Arabizi. Get Arabic.</h1>
     <p class="lead">Harfi turns Lebanese Arabizi into Arabic as you type, in every app on your Mac or Windows PC. Privately: nothing you type ever leaves your computer.</p>
     <div class="actions">
-      <a class="button" href="#install" data-platform="mac">Install on Mac</a>
+      <a class="button" href="https://github.com/AmmarMohanna/arabizi-keyboard/releases/latest/download/Harfi.dmg" data-platform="mac">Download for Mac</a>
       <a class="button secondary" href="https://github.com/AmmarMohanna/arabizi-keyboard/releases/latest/download/Harfi-Windows-x64.zip" data-platform="windows">Download for Windows</a>
     </div>
     <p class="note">Free · Mac: Apple silicon, macOS 14 or later · Windows 10 or 11 (64-bit), preview</p>
@@ -80,13 +80,13 @@
     </div>
     <div class="install platform" data-platform="mac" role="tabpanel">
       <h3>Mac</h3>
-      <p>Open <strong>Terminal</strong> (press <kbd>⌘</kbd> <kbd>Space</kbd>, type Terminal), paste this line and press Enter:</p>
-      <div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/AmmarMohanna/arabizi-keyboard/main/scripts/install_harfi.sh | bash</code><button type="button" data-copied="Copied" data-failed="Select and copy">Copy</button></div>
       <ol>
-        <li>macOS asks you to allow Harfi, once: click <strong>Allow</strong>.</li>
-        <li>Switch to Harfi with <kbd>Ctrl</kbd> <kbd>Space</kbd> and type. You can type while its model (808 MB) downloads in the background.</li>
+        <li><a href="https://github.com/AmmarMohanna/arabizi-keyboard/releases/latest/download/Harfi.dmg">Download Harfi.dmg</a> and open it. The model is included.</li>
+        <li>Double-click <strong>Install Harfi</strong> and click <strong>Install</strong>.</li>
+        <li>If macOS asks to add the keyboard, click <strong>Allow</strong>.</li>
+        <li>Press <kbd>Ctrl</kbd> <kbd>Space</kbd> to switch to Harfi.</li>
       </ol>
-      <p class="note">Why Terminal? See <a href="#faq-terminal">the questions</a> below. <a href="https://github.com/AmmarMohanna/arabizi-keyboard/blob/main/docs/INSTALL.md">Full guide</a></p>
+      <p class="note"><a href="#faq-mac">If macOS cannot verify Harfi</a> · <a href="https://github.com/AmmarMohanna/arabizi-keyboard/blob/main/docs/INSTALL.md">Full guide</a></p>
     </div>
     <div class="install platform" data-platform="windows" role="tabpanel">
       <h3>Windows <span class="badge">Preview</span></h3>
@@ -134,15 +134,15 @@
     <div class="faq">
       <details>
         <summary>Is it really private?</summary>
-        <p>Yes. What you type is converted on your own computer and never sent anywhere: no account, no analytics, no cloud. On the Mac the model runs in a sandbox with no network access. The only download is the model itself, once, from GitHub. Harfi keeps only the single words you correct, encrypted and on your computer, for 30 days, so your spelling comes first next time. Password fields are never touched.</p>
+        <p>Yes. What you type is converted on your own computer and never sent anywhere: no account, no analytics, no cloud. On the Mac the model runs in a sandbox with no network access. The Mac download includes the model. Harfi keeps only the single words you correct, encrypted and on your computer, for 30 days, so your spelling comes first next time. Password fields are never touched.</p>
       </details>
       <details>
-        <summary>Why is the download 808 MB?</summary>
-        <p>That's the conversion model: a fine-tuned Llama 3.2 1B that runs on your computer instead of on a server. It's downloaded once and checked, and the download resumes if your connection drops.</p>
+        <summary>Why is the download so large?</summary>
+        <p>That's the conversion model: a fine-tuned Llama 3.2 1B that runs on your computer instead of on a server. The Mac disk image includes this model. Windows downloads it during installation.</p>
       </details>
-      <details id="faq-terminal">
-        <summary>Why Terminal on the Mac?</summary>
-        <p>Harfi is free and isn't signed with a paid Apple Developer ID, so macOS would block a normal download. The install line downloads it and signs it on your own Mac instead, which macOS accepts.</p>
+      <details id="faq-mac">
+        <summary>What if macOS cannot verify Harfi?</summary>
+        <p>Apple has not notarized this installer. Only proceed if you trust the source. After you try to open Install Harfi, go to System Settings → Privacy &amp; Security → Open Anyway. See <a href="https://support.apple.com/en-us/102445">Apple’s instructions</a>.</p>
       </details>
       <details>
         <summary>Windows warns me or asks for administrator rights. Is that safe?</summary>
@@ -162,7 +162,7 @@
       </details>
       <details>
         <summary>How do I update?</summary>
-        <p>Mac: run the install line again. Windows: download the latest ZIP file. Extract it and open Install Harfi.exe. The model is only downloaded again if it changed.</p>
+        <p>On Mac, open the latest disk image. Open Install Harfi and click Update. Windows: download the latest ZIP file. Extract it and open Install Harfi.exe. On Windows, the installer downloads the model again only if it changed.</p>
       </details>
       <details>
         <summary>How do I remove it?</summary>

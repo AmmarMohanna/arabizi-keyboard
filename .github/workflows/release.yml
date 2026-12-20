@@ -1,6 +1,5 @@
-# Publishes a Harfi release when a version tag (v0.1.0, ...) is pushed: the app without the model and its checksum
-# (scripts/package_release.sh). The model is published once, in its own release
-# (scripts/upload_model.sh), so app releases stay small. Ad-hoc signed, no Developer ID (docs/INSTALL.md).
+# The DMG includes the model. The smaller ZIP remains available to the Terminal installer.
+# Both use the same keyboard build and model release from this repository.
 # Then the Windows keyboard (windows.yml) adds Harfi-Setup.exe, Harfi-Windows-x64.zip and their checksums to the same
 # release; the website's download link points at the latest release's files (releases/latest/download/...).
 name: release
@@ -26,11 +25,24 @@ jobs:
           version="$(plutil -extract CFBundleShortVersionString raw Apps/ArabiziIME/Resources/Info.plist)"
           [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "::error::tag $GITHUB_REF_NAME, app version $version"; exit 1; }
       - run: scripts/package_release.sh
+      - name: assemble the published model for the offline installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          . build/ArabiziIME.app/Contents/Resources/model-download.txt
+          tag="$(basename "$(dirname "$MODEL_URL")")"
+          mkdir -p models build/model-parts
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$MODEL_ASSET.part*" --dir build/model-parts
+          cat build/model-parts/"$MODEL_ASSET".part[0-9][0-9] > "models/$MODEL_FILE"
+          printf '%s  %s\n' "$MODEL_SHA256" "models/$MODEL_FILE" | shasum -a 256 -c
+      - run: scripts/package_dmg.sh
+      - run: scripts/test_dmg.sh
       - name: publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/Harfi-*.zip dist/SHA256SUMS \
+          gh release create "$GITHUB_REF_NAME" dist/Harfi-*.zip dist/Harfi.dmg dist/Harfi.dmg.sha256 dist/SHA256SUMS \
             --title "Harfi ${GITHUB_REF_NAME#v}" --notes-file docs/release-notes.md
 
   windows:

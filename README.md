@@ -12,15 +12,20 @@ This project builds **Harfi, a local, private keyboard for macOS and Windows**: 
 
 ## Install Harfi
 
-On an Apple silicon Mac with macOS 14 or later, run this command in Terminal.
+On an Apple silicon Mac with macOS 14 or later, use the disk image. It includes the keyboard and offline model in one download.
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/AmmarMohanna/arabizi-keyboard/main/scripts/install_harfi.sh | bash
-```
+1. [Download Harfi.dmg](https://github.com/AmmarMohanna/arabizi-keyboard/releases/latest/download/Harfi.dmg) and open it.
+2. Double-click **Install Harfi**.
+3. Click **Install** or **Update**. If macOS asks to add the keyboard, click **Allow**.
+4. Choose **Harfi** from the input menu. Type `kifak` and press Return to get كيفك.
+
+Apple has not notarized this installer. If macOS cannot verify the developer, first check that you trust the download. Then use **System Settings → Privacy & Security → Open Anyway**. [Apple’s instructions](https://support.apple.com/en-us/102445) explain when this option is available.
+
+[Mac installation guide](docs/INSTALL.md) · [Terminal option](docs/INSTALL.md#terminal-option)
 
 On Windows x64, download [Harfi-Windows-x64.zip](https://github.com/AmmarMohanna/arabizi-keyboard/releases/latest/download/Harfi-Windows-x64.zip). Extract the ZIP file. Open **Install Harfi.exe**.
 
-This fork hosts the [app](https://github.com/AmmarMohanna/arabizi-keyboard/releases/latest) and all eight parts of [model v5](https://github.com/AmmarMohanna/arabizi-keyboard/releases/tag/model-v5). The installer checks the complete model against its SHA-256 checksum. After installation, Harfi converts text offline.
+This fork hosts the [app](https://github.com/AmmarMohanna/arabizi-keyboard/releases/latest) and all eight parts of [model v5](https://github.com/AmmarMohanna/arabizi-keyboard/releases/tag/model-v5). The Mac installer checks the complete keyboard package with SHA-256. After installation, Harfi converts text offline.
 
 ## Results
 

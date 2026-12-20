@@ -1,0 +1,20 @@
+Harfi for Mac
+
+Use a Mac with Apple silicon and macOS 14 or later.
+
+1. Double-click Install Harfi.
+2. Click Install or Update.
+3. If macOS asks to add the keyboard, click Allow.
+4. Choose Harfi from the input menu. Type kifak and press Return.
+
+The disk image includes the model. You can eject Harfi after installation.
+
+If macOS cannot verify the developer
+
+This installer does not have Apple notarization. Only proceed if you trust the source.
+After you try to open Install Harfi, open System Settings → Privacy & Security.
+Under Security, look for Install Harfi and click Open Anyway.
+If macOS reports malware or a damaged file, stop.
+
+Download and source code
+https://github.com/AmmarMohanna/arabizi-keyboard/releases/latest

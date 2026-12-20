@@ -2,9 +2,20 @@
 
 Harfi turns Lebanese Arabizi (`kifak, shu 3am ta3mel?`) into Arabic (كيفك، شو عم تعمل؟) as you type, in any app. Everything happens on your Mac: nothing you type is sent anywhere.
 
-**You need:** a Mac with Apple silicon (M1 or later) and macOS 14 (Sonoma) or later, about 1 GB of free space, and an internet connection for the first install. No admin password.
+Use an Apple silicon Mac (M1 or later) with macOS 14 or later. Allow about 2 GB of free space for the download and installation.
 
 ## 1. Install
+
+1. [Download Harfi.dmg](https://github.com/AmmarMohanna/arabizi-keyboard/releases/latest/download/Harfi.dmg) and open it.
+2. Double-click **Install Harfi**.
+3. Click **Install** or **Update**. If macOS asks to add the keyboard, click **Allow**.
+4. Choose **Harfi** from the input menu. Type `kifak` and press Return to get كيفك.
+
+Apple has not notarized this installer. If macOS cannot verify the developer, first check that you trust the download. Then use **System Settings → Privacy & Security → Open Anyway**. [Apple’s instructions](https://support.apple.com/en-us/102445) explain when this option is available.
+
+You can eject the disk image when Harfi is ready. The DMG includes the model, so installation works offline.
+
+### Terminal option
 
 Open **Terminal** (press ⌘Space, type Terminal, press Enter), paste this line and press Enter:
 
@@ -41,7 +52,7 @@ The **Harfi** items in the input menu open the settings, the words Harfi has lea
 
 ## Updating
 
-Run the install line again. The model is not downloaded again unless it changed.
+Open the latest [Harfi.dmg](https://github.com/AmmarMohanna/arabizi-keyboard/releases/latest/download/Harfi.dmg) and click **Update**. The update keeps your saved words and settings. If you use the Terminal command, it reuses a matching cached model.
 
 ## Removing
 
@@ -54,8 +65,6 @@ Then remove Harfi from Input Sources (**−**). The words you taught it stay on 
 ## Questions
 
 **Is it safe?** Harfi converts on your Mac with a model that runs in a sandbox with no network access. It keeps only the single words you correct, encrypted, for 30 days, so your spelling comes first next time. Password fields are never touched.
-
-**Why Terminal?** Harfi is a free project and is not signed with a paid Apple Developer ID, so macOS would block a normal download (and a Homebrew install). The install line downloads and signs it on your own Mac instead, which macOS accepts.
 
 **Something does not work.** Switch to another keyboard with Ctrl+Space and back. If typing feels stuck, choose another input source from the menu bar. Check the [latest release](https://github.com/AmmarMohanna/arabizi-keyboard/releases/latest) for updates.
 

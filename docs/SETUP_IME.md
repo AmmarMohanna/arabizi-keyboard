@@ -88,3 +88,17 @@ Then remove it from Input Sources (**−**) if it is still listed.
 | Selected, but typing shows nothing underlined | `/usr/bin/log stream …` above: look for "Could not start the IMK server" |
 | A key does something odd (e.g. a new line appears) | Check for a crash: `ls -t ~/Library/Logs/DiagnosticReports/ \| grep ArabiziIME`. When the keyboard crashes mid-key, macOS gives the key to the app |
 | Typing is stuck | Ctrl+Space to switch input source, or pick another source in the menu bar |
+
+## Build the offline installer
+
+Place the model selected by `config/engine.json` in `models/`. See [model setup](MODELS.md).
+Run these commands on an Apple silicon Mac.
+
+```bash
+scripts/package_dmg.sh
+scripts/test_dmg.sh
+```
+
+The build checks the model against `config/models.json`. It creates `dist/Harfi.dmg` and `dist/Harfi.dmg.sha256`. The test mounts the image and installs into a temporary directory. It checks updates, package integrity, downgrade protection and offline conversion. It does not register a keyboard.
+
+For a manual test, use a separate macOS account. Open the downloaded image in Finder and run **Install Harfi**. Verify the macOS permission prompt and select Harfi from the input menu. Test a sentence in TextEdit. The current build uses ad hoc signing. See [installation instructions](INSTALL.md) for the developer verification warning.

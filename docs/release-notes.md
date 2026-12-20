@@ -2,7 +2,8 @@ Harfi turns Lebanese Arabizi into Arabic as you type, entirely on your own compu
 
 **New in 0.5.5** (AmmarMohanna fork)
 
-- The Mac and Windows installers get [model v5](https://github.com/AmmarMohanna/arabizi-keyboard/releases/tag/model-v5) from this fork.
+- [Harfi.dmg](https://github.com/AmmarMohanna/arabizi-keyboard/releases/latest/download/Harfi.dmg) includes the Mac keyboard and model. Open **Install Harfi** to install or update without Terminal.
+- The Terminal and Windows installers get [model v5](https://github.com/AmmarMohanna/arabizi-keyboard/releases/tag/model-v5) from this fork.
 - The Mac input menu shows an H. The icon follows the menu highlight.
 
 **New in 0.5.4** (Mac and Windows)
@@ -92,7 +93,18 @@ The model is unchanged in 0.3.2 (v3): if you have it, it is not downloaded again
 
 ## Install the current release
 
-**Mac** (Apple silicon Mac, macOS 14 or later, no admin password):
+### Mac
+
+On an Apple silicon Mac with macOS 14 or later, use the disk image. It includes the keyboard and offline model in one download.
+
+1. [Download Harfi.dmg](https://github.com/AmmarMohanna/arabizi-keyboard/releases/latest/download/Harfi.dmg) and open it.
+2. Double-click **Install Harfi**.
+3. Click **Install** or **Update**. If macOS asks to add the keyboard, click **Allow**.
+4. Choose **Harfi** from the input menu. Type `kifak` and press Return to get كيفك.
+
+Apple has not notarized this installer. If macOS cannot verify the developer, first check that you trust the download. Then use **System Settings → Privacy & Security → Open Anyway**. [Apple’s instructions](https://support.apple.com/en-us/102445) explain when this option is available.
+
+### Terminal option
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/AmmarMohanna/arabizi-keyboard/main/scripts/install_harfi.sh | bash
@@ -100,7 +112,7 @@ curl -fsSL https://raw.githubusercontent.com/AmmarMohanna/arabizi-keyboard/main/
 
 macOS asks you to allow Harfi once: click Allow, then switch to it with Ctrl+Space. The full guide is [docs/INSTALL.md](https://github.com/AmmarMohanna/arabizi-keyboard/blob/main/docs/INSTALL.md).
 
-The installer then downloads the conversion model (808 MB) from the `model-v5` release while you type, and resumes if the connection drops. Built with Llama: the model is a fine-tune of Llama 3.2 1B Instruct, under the Llama 3.2 Community License.
+The Terminal installer then downloads the conversion model (808 MB) from the `model-v5` release while you type, and resumes if the connection drops. Built with Llama: the model is a fine-tune of Llama 3.2 1B Instruct, under the Llama 3.2 Community License.
 
 **Windows** (64-bit Windows 10 or 11, preview)
 

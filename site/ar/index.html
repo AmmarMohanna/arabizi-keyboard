@@ -54,7 +54,7 @@
     <h1>اكتب عربيزي. احصل على العربية.</h1>
     <p class="lead">يحوّل حرفي العربيزي اللبناني إلى أحرف عربية أثناء الكتابة، في كل التطبيقات على جهاز Mac أو حاسوب Windows. وبخصوصية تامة: لا يغادر شيء مما تكتبه جهازك.</p>
     <div class="actions">
-      <a class="button" href="#install" data-platform="mac">التثبيت على Mac</a>
+      <a class="button" href="https://github.com/AmmarMohanna/arabizi-keyboard/releases/latest/download/Harfi.dmg" data-platform="mac">التنزيل لـ Mac</a>
       <a class="button secondary" href="https://github.com/AmmarMohanna/arabizi-keyboard/releases/latest/download/Harfi-Windows-x64.zip" data-platform="windows">التنزيل لـ Windows</a>
     </div>
     <p class="note">مجاني · Mac: معالج Apple مع macOS 14 أو أحدث · Windows 10 أو 11 (64 بت)، نسخة تجريبية</p>
@@ -79,13 +79,13 @@
     </div>
     <div class="install platform" data-platform="mac" role="tabpanel">
       <h3>Mac</h3>
-      <p>افتح <strong>Terminal</strong> (اضغط <kbd>⌘</kbd> <kbd>Space</kbd> واكتب Terminal)، ثم الصق هذا السطر واضغط Enter:</p>
-      <div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/AmmarMohanna/arabizi-keyboard/main/scripts/install_harfi.sh | bash</code><button type="button" data-copied="تم النسخ" data-failed="حدّد وانسخ">نسخ</button></div>
       <ol>
-        <li>يطلب منك macOS السماح لحرفي مرة واحدة: اضغط <strong lang="en">Allow</strong>.</li>
-        <li>انتقل إلى حرفي بالضغط على <kbd>Ctrl</kbd> <kbd>Space</kbd> وابدأ الكتابة. ويمكنك الكتابة بينما ينزّل نموذجه (808 ميغابايت) في الخلفية.</li>
+        <li><a href="https://github.com/AmmarMohanna/arabizi-keyboard/releases/latest/download/Harfi.dmg">نزّل <span lang="en">Harfi.dmg</span></a> وافتحه. يحتوي الملف على النموذج.</li>
+        <li>انقر مرتين على <strong lang="en">Install Harfi</strong> ثم اضغط <strong lang="en">Install</strong>.</li>
+        <li>إذا طلب منك macOS السماح بإضافة لوحة المفاتيح، اضغط <strong lang="en">Allow</strong>.</li>
+        <li>اضغط <kbd>Ctrl</kbd> <kbd>Space</kbd> لاختيار حرفي.</li>
       </ol>
-      <p class="note">لماذا Terminal؟ انظر <a href="#faq-terminal">الأسئلة الشائعة</a> أدناه. <a href="https://github.com/AmmarMohanna/arabizi-keyboard/blob/main/docs/INSTALL.md">الدليل الكامل (بالإنجليزية)</a></p>
+      <p class="note"><a href="#faq-mac">إذا تعذّر على macOS التحقق من حرفي</a> · <a href="https://github.com/AmmarMohanna/arabizi-keyboard/blob/main/docs/INSTALL.md">الدليل الكامل (بالإنجليزية)</a></p>
     </div>
     <div class="install platform" data-platform="windows" role="tabpanel">
       <h3>Windows <span class="badge">تجريبي</span></h3>
@@ -133,15 +133,15 @@
     <div class="faq">
       <details>
         <summary>هل هو خاص فعلاً؟</summary>
-        <p>نعم. يُحوَّل ما تكتبه على جهازك ولا يُرسَل إلى أي مكان: لا حساب، ولا إحصاءات، ولا سحابة. على Mac يعمل النموذج في بيئة معزولة بلا وصول إلى الشبكة. التنزيل الوحيد هو النموذج نفسه، مرة واحدة، من GitHub. ولا يحفظ حرفي إلا الكلمات المفردة التي تصحّحها، مشفّرةً وعلى جهازك، لمدة 30 يوماً، لتظهر طريقتك في الكتابة أولاً في المرة القادمة. ولا يقترب من حقول كلمات المرور.</p>
+        <p>نعم. يُحوَّل ما تكتبه على جهازك ولا يُرسَل إلى أي مكان: لا حساب، ولا إحصاءات، ولا سحابة. على Mac يعمل النموذج في بيئة معزولة بلا وصول إلى الشبكة. يتضمّن ملف التثبيت على Mac النموذج. ولا يحفظ حرفي إلا الكلمات المفردة التي تصحّحها، مشفّرةً وعلى جهازك، لمدة 30 يوماً، لتظهر طريقتك في الكتابة أولاً في المرة القادمة. ولا يقترب من حقول كلمات المرور.</p>
       </details>
       <details>
-        <summary>لماذا حجم التنزيل 808 ميغابايت؟</summary>
-        <p>هذا هو نموذج التحويل: نسخة مدرّبة من <span lang="en">Llama 3.2 1B</span> تعمل على جهازك بدلاً من خادم. يُنزَّل مرة واحدة ويُتحقَّق منه، ويُستأنف التنزيل إذا انقطع الاتصال.</p>
+        <summary>لماذا حجم التنزيل كبير؟</summary>
+        <p>هذا هو نموذج التحويل: نسخة مدرّبة من <span lang="en">Llama 3.2 1B</span> تعمل على جهازك بدلاً من خادم. يحتوي ملف التثبيت على Mac على النموذج، أما على Windows فيُنزَّل النموذج أثناء التثبيت.</p>
       </details>
-      <details id="faq-terminal">
-        <summary>لماذا Terminal على Mac؟</summary>
-        <p>حرفي مجاني وغير موقَّع بشهادة <span lang="en">Apple Developer ID</span> المدفوعة، لذا سيحظر macOS التنزيل العادي. أما سطر التثبيت فينزّله ويوقّعه على جهازك أنت، وهذا ما يقبله macOS.</p>
+      <details id="faq-mac">
+        <summary>ماذا أفعل إذا تعذّر على macOS التحقق من حرفي؟</summary>
+        <p>لم توثّق Apple برنامج التثبيت. تابع فقط إذا كنت تثق بالمصدر. بعد محاولة فتح البرنامج، انتقل إلى <span lang="en" dir="ltr">System Settings → Privacy &amp; Security → Open Anyway</span>. راجع <a href="https://support.apple.com/ar-ae/102445">تعليمات Apple</a>.</p>
       </details>
       <details>
         <summary>يحذّرني Windows أو يطلب صلاحيات المسؤول. هل هذا آمن؟</summary>
@@ -161,7 +161,7 @@
       </details>
       <details>
         <summary>كيف أحدّثه؟</summary>
-        <p>Mac: شغّل سطر التثبيت مرة أخرى. Windows: نزّل <span lang="en">Harfi-Windows-x64.zip</span> مرة أخرى وفكّ ضغط الملف ثم افتح <span lang="en">Install Harfi.exe</span>. ولا يُنزَّل النموذج من جديد إلا إذا تغيّر.</p>
+        <p>على Mac، افتح أحدث نسخة من ملف التثبيت ثم افتح <span lang="en">Install Harfi</span> واضغط <span lang="en">Update</span>. Windows: نزّل <span lang="en">Harfi-Windows-x64.zip</span> مرة أخرى وفكّ ضغط الملف ثم افتح <span lang="en">Install Harfi.exe</span>. على Windows، لا يُنزَّل النموذج من جديد إلا إذا تغيّر.</p>
       </details>
       <details>
         <summary>كيف أزيله؟</summary>

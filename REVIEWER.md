@@ -120,9 +120,8 @@ sent.
 
 ## Try it as a user
 
-- **Install:** Mac, one line in `docs/INSTALL.md`; Windows, extract `Harfi-Windows-x64.zip` from the
-  [latest release](https://github.com/AmmarMohanna/arabizi-keyboard/releases/latest). Both type on the rules at
-  once and download the model in the background.
+- On Mac, open [Harfi.dmg](https://github.com/AmmarMohanna/arabizi-keyboard/releases/latest/download/Harfi.dmg) and run **Install Harfi**. The disk image includes the model.
+- On Windows, extract `Harfi-Windows-x64.zip` from the [latest release](https://github.com/AmmarMohanna/arabizi-keyboard/releases/latest). Open **Install Harfi.exe**.
 - **Check it works:** open `site/index.html` in a browser and use the check box.
 - **Use it:** switch to Harfi (Ctrl+Space on the Mac, Win+Space on Windows), type `kifak, shu 3am ta3mel? b3atlak
   100$`, press Enter, read, press Enter again to send. ↑ opens six spellings for one word.
