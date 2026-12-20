@@ -23,10 +23,7 @@ SHA="$(cut -d' ' -f1 "$DIST/SHA256SUMS")"
 if [ -f "$ROOT/models/$MODEL_FILE" ]; then
   mkdir -p "$DIST/model"
   cp -c "$ROOT/models/$MODEL_FILE" "$DIST/model/$MODEL_ASSET" 2>/dev/null || cp "$ROOT/models/$MODEL_FILE" "$DIST/model/$MODEL_ASSET"
-  cp "$ROOT/NOTICE" "$DIST/model/"
-  curl -fsSL -o "$DIST/model/LLAMA_3.2_LICENSE.txt" \
-    https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama3_2/LICENSE \
-    || echo "Could not fetch the Llama 3.2 licence: add LLAMA_3.2_LICENSE.txt to dist/model before uploading"
+  cp "$ROOT/NOTICE" "$ROOT/LICENSE" "$ROOT/licenses/LLAMA_3.2_LICENSE.txt" "$DIST/model/"
   echo "Model for the model release: dist/model/$MODEL_ASSET"
 fi
 echo "Release $VERSION in $DIST: $ZIP ($SHA)"

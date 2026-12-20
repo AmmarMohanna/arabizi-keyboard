@@ -1,13 +1,13 @@
 #!/bin/bash
 # Installs (or updates) Harfi for this macOS user from a GitHub release: no admin password, no developer tools.
 #
-#   curl -fsSL https://raw.githubusercontent.com/Mustafa-Abbara/arabizi-keyboard/main/scripts/install_harfi.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/AmmarMohanna/arabizi-keyboard/main/scripts/install_harfi.sh | bash
 #
 # Options: --version 0.1.0 (default: the latest release), --from DIR (a local release folder, as made by
 # scripts/package_release.sh), --uninstall (remove the app and the downloaded model; your corrections stay
 # until you delete them in Harfi's window).
 set -euo pipefail
-REPO="Mustafa-Abbara/arabizi-keyboard"
+REPO="AmmarMohanna/arabizi-keyboard"
 VERSION="latest"
 FROM=""
 DEST="$HOME/Library/Input Methods"

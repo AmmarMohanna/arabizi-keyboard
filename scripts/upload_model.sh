@@ -4,7 +4,7 @@
 # GitHub does not have yet. Needs `gh` signed in, and the model in models/ (scripts/fetch_models.py).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-REPO="Mustafa-Abbara/arabizi-keyboard"
+REPO="AmmarMohanna/arabizi-keyboard"
 APP="$ROOT/build/ArabiziIME.app"
 [ -f "$APP/Contents/Resources/model-download.txt" ] || HARFI_NO_MODEL=1 "$ROOT/scripts/build_ime.sh"
 # shellcheck source=/dev/null
@@ -24,10 +24,8 @@ if [ ! -f "$PARTS/$MODEL_ASSET.part01" ]; then
     mv "$f" "$PARTS/$MODEL_ASSET.part$(printf %02d "$n")"
   done
 fi
-cp "$ROOT/NOTICE" "$PARTS/"
-[ -f "$PARTS/LLAMA_3.2_LICENSE.txt" ] || curl -fsSL -o "$PARTS/LLAMA_3.2_LICENSE.txt" \
-  https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama3_2/LICENSE
-(cd "$PARTS" && shasum -a 256 "$MODEL_ASSET".part* > "$MODEL_ASSET.parts.sha256")
+cp "$ROOT/NOTICE" "$ROOT/LICENSE" "$ROOT/licenses/LLAMA_3.2_LICENSE.txt" "$PARTS/"
+(cd "$PARTS" && shasum -a 256 "$MODEL_ASSET".part[0-9][0-9] > "$MODEL_ASSET.parts.sha256")
 
 if ! gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
   gh release create "$TAG" --repo "$REPO" --title "Harfi model ${TAG#model-}" --latest=false --notes \

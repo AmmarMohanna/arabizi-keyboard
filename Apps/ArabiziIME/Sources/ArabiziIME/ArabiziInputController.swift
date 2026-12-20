@@ -593,7 +593,7 @@ final class ArabiziInputController: IMKInputController {
     }
     nonisolated(unsafe) private static var chromiumApps: [String: Bool] = [:]  // on the main thread only
 
-    /// The keyboard's items in the input menu (the ع icon in the menu bar): quick toggles, and the Harfi window.
+    /// The keyboard's items in the input menu (the H icon in the menu bar): quick toggles, and the Harfi window.
     override func menu() -> NSMenu! {
         let menu = NSMenu()
         let preview = NSMenuItem(title: "Live preview", action: #selector(toggleLivePreview(_:)), keyEquivalent: "")

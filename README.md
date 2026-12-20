@@ -8,7 +8,19 @@ This project builds **Harfi, a local, private keyboard for macOS and Windows**: 
 >
 > **Reviewing this project? Start at [REVIEWER.md](REVIEWER.md):** one representative case, one difficult case with its trace, the commands and expected results, and where the evidence for each grading criterion is.
 
-**Status:** Harfi 0.5.4 for Mac and Windows, with model v5. Technical report: [docs/REPORT.pdf](docs/REPORT.pdf). Install: [docs/INSTALL.md](docs/INSTALL.md). Plan and gates: [docs/ROADMAP.md](docs/ROADMAP.md).
+**Status:** Harfi 0.5.5 for Mac and Windows, with model v5. Technical report: [docs/REPORT.pdf](docs/REPORT.pdf). Install: [docs/INSTALL.md](docs/INSTALL.md). Plan and gates: [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## Install Harfi
+
+On an Apple silicon Mac with macOS 14 or later, run this command in Terminal.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/AmmarMohanna/arabizi-keyboard/main/scripts/install_harfi.sh | bash
+```
+
+On Windows x64, download [Harfi-Windows-x64.zip](https://github.com/AmmarMohanna/arabizi-keyboard/releases/latest/download/Harfi-Windows-x64.zip). Extract the ZIP file. Open **Install Harfi.exe**.
+
+This fork hosts the [app](https://github.com/AmmarMohanna/arabizi-keyboard/releases/latest) and all eight parts of [model v5](https://github.com/AmmarMohanna/arabizi-keyboard/releases/tag/model-v5). The installer checks the complete model against its SHA-256 checksum. After installation, Harfi converts text offline.
 
 ## Results
 
@@ -63,7 +75,7 @@ You need `git` and [uv](https://docs.astral.sh/uv/). The model runs need Swift 6
 
 1. **Clone the repository.** On Windows, use a short folder such as `C:\src`, because the llama.cpp build refuses paths over 260 characters.
    ```
-   git clone https://github.com/Mustafa-Abbara/arabizi-keyboard.git
+   git clone https://github.com/AmmarMohanna/arabizi-keyboard.git
    cd arabizi-keyboard
    ```
 2. **Run the rules (no model).** This needs Python only, through uv:

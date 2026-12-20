@@ -20,7 +20,8 @@ cp "$(dirname "$BIN")/arabizi-engine-check" "$APP/Contents/MacOS/"  # diagnostic
 cp "$(dirname "$BIN")/harfi-register" "$APP/Contents/MacOS/"  # registers the installed app with macOS
 cp "$PKG/Resources/Info.plist" "$APP/Contents/Info.plist"
 plutil -lint -s "$APP/Contents/Info.plist"
-swift "$PKG/Tools/make_icon.swift" "$APP/Contents/Resources/MenuIcon.tiff"
+ICON="$(plutil -extract tsInputMethodIconFileKey raw "$APP/Contents/Info.plist")"
+swift "$PKG/Tools/make_icon.swift" "$APP/Contents/Resources/$ICON"
 # The keyboard's own rule converter (used when the engine service cannot answer) and the engine settings.
 cp "$ROOT/data/rules/arabizi_to_arabic.json" "$ROOT/data/rules/arabizi_lexicon.json" "$ROOT/data/rules/spelling_options.json" \
    "$ROOT/data/rules/english_stopwords.json" "$APP/Contents/Resources/"
@@ -30,7 +31,7 @@ cp "$ROOT/config/engine.json" "$ROOT/config/models.json" "$APP/Contents/Resource
 # Installing on another Mac (scripts/install_harfi.sh): the setup script, where the model is
 # published, and the model's licence notice. The model is published under a name that starts with "Llama", as the
 # Llama 3.2 licence asks, in a release of its own (model-<version>), so every app version finds it.
-cp "$ROOT/scripts/harfi-setup.sh" "$ROOT/NOTICE" "$APP/Contents/Resources/"
+cp "$ROOT/scripts/harfi-setup.sh" "$ROOT/NOTICE" "$ROOT/LICENSE" "$ROOT/licenses/LLAMA_3.2_LICENSE.txt" "$APP/Contents/Resources/"
 cp -R "$PKG/Resources/Fonts" "$APP/Contents/Resources/"  # Noto Naskh Arabic for the Arabic Harfi shows (SIL OFL 1.1)
 python3 - "$ROOT/config" > "$APP/Contents/Resources/model-download.txt" <<'EOF'
 import json, sys
@@ -44,7 +45,7 @@ print(f'MODEL_SHA256="{model["sha256"]}"')
 print(f'MODEL_SIZE="{model["size"]}"')
 part = 100 * 1024 * 1024  # published in parts of 100 MiB: an interrupted upload or download repeats one part only
 print(f'MODEL_PARTS="{-(-model["size"] // part)}"')
-print(f'MODEL_URL="https://github.com/Mustafa-Abbara/arabizi-keyboard/releases/download/model-{version}/{asset}"')
+print(f'MODEL_URL="https://github.com/AmmarMohanna/arabizi-keyboard/releases/download/model-{version}/{asset}"')
 EOF
 
 # The engine service: its executable, llama.framework, and everything it reads (the sandbox lets it read only its

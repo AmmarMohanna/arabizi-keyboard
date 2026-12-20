@@ -226,9 +226,12 @@ private extension Color {
     static let accentSoft = Color(nsColor: Theme.accentSoft)
 }
 
+// Select the property wrapper when building with the standalone Swift command line tools.
+private typealias ViewState<Value> = SwiftUI.State<Value>
+
 struct SettingsView: View {
     @ObservedObject var model: SettingsModel
-    @State private var confirmingForgetAll = false
+    @ViewState private var confirmingForgetAll = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {

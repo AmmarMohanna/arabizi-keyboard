@@ -9,7 +9,7 @@ Harfi turns Lebanese Arabizi (`kifak, shu 3am ta3mel?`) into Arabic (كيفك، 
 Open **Terminal** (press ⌘Space, type Terminal, press Enter), paste this line and press Enter:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Mustafa-Abbara/arabizi-keyboard/main/scripts/install_harfi.sh | bash
+curl -fsSL https://raw.githubusercontent.com/AmmarMohanna/arabizi-keyboard/main/scripts/install_harfi.sh | bash
 ```
 
 It installs Harfi and turns it on, then downloads its model (808 MB). You can type while it downloads: until the model arrives, Harfi uses its rules, which are less accurate, and its window shows how far the download has got. If your connection drops, it carries on where it stopped; if you close Terminal, run the same line again and it resumes.
@@ -46,7 +46,7 @@ Run the install line again. The model is not downloaded again unless it changed.
 ## Removing
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Mustafa-Abbara/arabizi-keyboard/main/scripts/install_harfi.sh | bash -s -- --uninstall
+curl -fsSL https://raw.githubusercontent.com/AmmarMohanna/arabizi-keyboard/main/scripts/install_harfi.sh | bash -s -- --uninstall
 ```
 
 Then remove Harfi from Input Sources (**−**). The words you taught it stay on your Mac until you choose **Forget all my words** in Harfi's window before removing it.
@@ -57,7 +57,7 @@ Then remove Harfi from Input Sources (**−**). The words you taught it stay on 
 
 **Why Terminal?** Harfi is a free project and is not signed with a paid Apple Developer ID, so macOS would block a normal download (and a Homebrew install). The install line downloads and signs it on your own Mac instead, which macOS accepts.
 
-**Something does not work.** Switch to another keyboard with Ctrl+Space and back. If typing feels stuck, choose another input source from the menu bar. Open an issue on [GitHub](https://github.com/Mustafa-Abbara/arabizi-keyboard/issues) with what you typed and what you saw.
+**Something does not work.** Switch to another keyboard with Ctrl+Space and back. If typing feels stuck, choose another input source from the menu bar. Check the [latest release](https://github.com/AmmarMohanna/arabizi-keyboard/releases/latest) for updates.
 
 ---
 

@@ -35,7 +35,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "config" / "models.json"
 ENGINE = ROOT / "config" / "engine.json"
-RELEASES = "https://github.com/Mustafa-Abbara/arabizi-keyboard/releases/download"
+RELEASES = "https://github.com/AmmarMohanna/arabizi-keyboard/releases/download"
 MODELS_DIR = ROOT / "models"
 CHUNK = 1 << 20
 
